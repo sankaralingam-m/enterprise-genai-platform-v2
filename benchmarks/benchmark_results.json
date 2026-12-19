@@ -1,0 +1,91 @@
+{
+    "benchmark_timestamp_utc": "2026-12-12T18:45:08.343798+00:00",
+    "runs_per_model": 3,
+    "prompt": "Explain enterprise AI model orchestration.\nCover model selection, local inference, provider\nindependence, and security in simple terms.",
+    "results": [
+        {
+            "model": "llama3.2:latest",
+            "run": 1,
+            "latency_seconds": 39.899,
+            "generation_seconds": 31.748,
+            "prompt_tokens": 51,
+            "generated_tokens": 507,
+            "tokens_per_second": 15.97,
+            "success": true
+        },
+        {
+            "model": "llama3.2:latest",
+            "run": 2,
+            "latency_seconds": 32.282,
+            "generation_seconds": 30.077,
+            "prompt_tokens": 51,
+            "generated_tokens": 488,
+            "tokens_per_second": 16.23,
+            "success": true
+        },
+        {
+            "model": "llama3.2:latest",
+            "run": 3,
+            "latency_seconds": 28.375,
+            "generation_seconds": 26.224,
+            "prompt_tokens": 51,
+            "generated_tokens": 395,
+            "tokens_per_second": 15.06,
+            "success": true
+        },
+        {
+            "model": "qwen2.5:7b",
+            "run": 1,
+            "latency_seconds": 64.686,
+            "generation_seconds": 52.037,
+            "prompt_tokens": 55,
+            "generated_tokens": 389,
+            "tokens_per_second": 7.48,
+            "success": true
+        },
+        {
+            "model": "qwen2.5:7b",
+            "run": 2,
+            "latency_seconds": 107.207,
+            "generation_seconds": 97.369,
+            "prompt_tokens": 55,
+            "generated_tokens": 558,
+            "tokens_per_second": 5.73,
+            "success": true
+        },
+        {
+            "model": "qwen2.5:7b",
+            "run": 3,
+            "latency_seconds": 60.152,
+            "generation_seconds": 57.901,
+            "prompt_tokens": 55,
+            "generated_tokens": 450,
+            "tokens_per_second": 7.77,
+            "success": true
+        }
+    ],
+    "summary": [
+        {
+            "model": "llama3.2:latest",
+            "successful_runs": 3,
+            "average_latency_seconds": 33.519,
+            "median_latency_seconds": 32.282,
+            "latency_std_deviation": 5.861,
+            "average_generation_seconds": 29.35,
+            "average_prompt_tokens": 51,
+            "average_generated_tokens": 463.33,
+            "average_tokens_per_second": 15.75
+        },
+        {
+            "model": "qwen2.5:7b",
+            "successful_runs": 3,
+            "average_latency_seconds": 77.348,
+            "median_latency_seconds": 64.686,
+            "latency_std_deviation": 25.958,
+            "average_generation_seconds": 69.102,
+            "average_prompt_tokens": 55,
+            "average_generated_tokens": 465.67,
+            "average_tokens_per_second": 6.99
+        }
+    ]
+}

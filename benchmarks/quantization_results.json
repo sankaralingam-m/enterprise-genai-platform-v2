@@ -1,0 +1,77 @@
+{
+    "timestamp_utc": "2026-12-13T18:38:12.465545+00:00",
+    "prompt": "Explain enterprise AI model orchestration, including model selection, local inference, provider independence, and security. Use approximately 150 words.",
+    "runs_per_model": 3,
+    "summary": [
+        {
+            "model": "qwen2.5:3b",
+            "successful_runs": 3,
+            "average_latency_seconds": 12.496,
+            "average_tokens_per_second": 16.43,
+            "average_generated_tokens": 150.67
+        },
+        {
+            "model": "qwen2.5:3b-instruct-fp16",
+            "successful_runs": 3,
+            "average_latency_seconds": 26.791,
+            "average_tokens_per_second": 7.41,
+            "average_generated_tokens": 180.67
+        }
+    ],
+    "results": [
+        {
+            "model": "qwen2.5:3b",
+            "run": 1,
+            "latency_seconds": 13.796,
+            "generated_tokens": 145,
+            "tokens_per_second": 17.19,
+            "response": "Enterprise AI model orchestration involves the systematic management and coordination of AI models within an organization. It includes selecting the right AI models based on the specific business needs and data characteristics, ensuring that the chosen models can operate efficiently in a local environment for real-time decisions or offline processing. This is crucial for maintaining model performance and privacy. Model selection also considers the need for local inference to reduce dependency on cloud services, enhancing flexibility and reducing latency. Provider independence ensures that the AI infrastructure can operate regardless of the cloud provider, promoting cost efficiency and service continuity. Security aspects are paramount, encompassing the protection of models from unauthorized access, ensuring data privacy through encryption, and implementing robust security measures to prevent model tampering and cyber threats.",
+            "success": true
+        },
+        {
+            "model": "qwen2.5:3b",
+            "run": 2,
+            "latency_seconds": 14.287,
+            "generated_tokens": 191,
+            "tokens_per_second": 15.96,
+            "response": "Enterprise AI model orchestration involves the strategic management and coordination of various AI models within an organization's infrastructure. This process includes selecting the most appropriate AI models for specific use cases based on factors like accuracy, scalability, and compliance with data privacy laws. Local inference is crucial to reduce latency and enhance privacy by performing computations closer to the data source, ensuring real-time decision-making and minimizing data leakage risks.\n\nProvider independence ensures that AI model orchestration is not reliant on any single AI provider, enabling flexibility and cost-efficiency. This involves using open-source or cross-platform AI frameworks that can be deployed on multiple cloud providers or even on-premises, without compromising the quality of AI models. Security considerations are paramount, including encryption of data at rest and in transit, secure data sharing protocols, and robust access controls to prevent unauthorized access and misuse of AI models. Implementing these strategies helps in creating a robust and scalable AI environment that aligns with enterprise needs.",
+            "success": true
+        },
+        {
+            "model": "qwen2.5:3b",
+            "run": 3,
+            "latency_seconds": 9.404,
+            "generated_tokens": 116,
+            "tokens_per_second": 16.13,
+            "response": "Enterprise AI model orchestration involves the strategic management and coordination of AI models across different applications and systems within an enterprise. It encompasses the process of selecting appropriate AI models based on the specific needs and constraints of various business processes, ensuring the models are locally deployed to enhance performance and privacy. This approach supports provider independence, allowing enterprises to use a variety of AI technologies without being locked into any single vendor\u2019s solutions. Security is a paramount concern in AI model orchestration, requiring robust data protection measures, rigorous model validation, and continuous monitoring to safeguard sensitive enterprise data and maintain regulatory compliance.",
+            "success": true
+        },
+        {
+            "model": "qwen2.5:3b-instruct-fp16",
+            "run": 1,
+            "latency_seconds": 27.433,
+            "generated_tokens": 197,
+            "tokens_per_second": 7.89,
+            "response": "Enterprise AI model orchestration involves the strategic management of AI models across various applications and environments to ensure optimal performance and efficiency. This process includes selecting the right AI models based on the specific needs of the enterprise, such as predictive analytics, natural language processing, or computer vision tasks. Local inference is crucial to reduce latency and bandwidth costs by processing data and making decisions locally rather than transmitting all data to a central server, which can be beneficial for real-time applications or in scenarios with limited network connectivity.\n\nProvider independence ensures that the AI model orchestration solution does not rely on any single provider for all aspects of model development, deployment, and management. This allows enterprises to leverage multiple cloud providers or hybrid cloud environments, ensuring flexibility and reducing dependency risks. Security is a paramount concern in enterprise AI model orchestration, encompassing both data security and model security. Measures such as encryption, access control, and secure communication protocols are essential to protect sensitive data and prevent unauthorized access or manipulation of AI models.",
+            "success": true
+        },
+        {
+            "model": "qwen2.5:3b-instruct-fp16",
+            "run": 2,
+            "latency_seconds": 25.241,
+            "generated_tokens": 170,
+            "tokens_per_second": 7.44,
+            "response": "Enterprise AI model orchestration involves managing AI models within an organization, from selection to deployment and optimization. When selecting an AI model, enterprises often evaluate factors such as accuracy, scalability, and compatibility with existing systems. Local inference allows models to be processed closer to where data resides, potentially reducing latency and improving performance, while also ensuring data privacy and security.\n\nProvider independence in AI orchestration ensures that the process is not tied to any single AI model provider, enabling flexibility and the ability to switch providers as needed without disrupting the system. Security is a critical aspect, ensuring that AI models are protected from unauthorized access, data breaches, and potential biases. This is achieved through encryption, secure data sharing protocols, and regular security audits.\n\nTogether, these elements enhance the efficiency, scalability, and security of AI models within an enterprise, fostering a robust AI infrastructure.",
+            "success": true
+        },
+        {
+            "model": "qwen2.5:3b-instruct-fp16",
+            "run": 3,
+            "latency_seconds": 27.698,
+            "generated_tokens": 175,
+            "tokens_per_second": 6.89,
+            "response": "Enterprise AI model orchestration involves the strategic management and deployment of AI models across different systems and platforms within an organization. This process begins with model selection, where the most suitable AI models are chosen based on the specific business problem at hand and the available data. For local inference, models are deployed locally to ensure privacy and security by processing data on-site, rather than transmitting it to a centralized server, which enhances compliance with data regulations like GDPR and CCPA.\n\nProvider independence is crucial in enterprise AI, as it ensures that organizations can work with multiple AI providers without being locked into a single solution, fostering flexibility and cost-efficiency. Security is a paramount concern, with robust measures in place to protect data during model training, inference, and storage. This includes encryption, access controls, regular security audits, and compliance with relevant regulations to safeguard sensitive information and maintain trust with stakeholders.",
+            "success": true
+        }
+    ]
+}
