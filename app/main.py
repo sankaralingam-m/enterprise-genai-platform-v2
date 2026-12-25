@@ -1,22 +1,100 @@
 
+import logging
+from contextlib import asynccontextmanager
+
 import httpx
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
+from app.bootstrap import (
+    RAGInitializationError,
+    build_rag_runtime,
+    create_dev_customer_support_resolver,
+    is_dev_auth_enabled,
+    is_rag_startup_enabled,
+)
 from app.model_router import ModelRouter
+from app.rag_api import router as rag_router
+from app.agent_api import router as agent_router
 from app.retrieval_api import router as retrieval_router
+
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(fastapi_app: FastAPI):
+    installed_runtime = None
+    installed_dev_resolver = False
+
+    if (
+        getattr(fastapi_app.state, "retrieval_principal_resolver", None) is None
+        and is_dev_auth_enabled()
+    ):
+        logger.warning(
+            "ENABLE_DEV_AUTH is enabled: using DEVELOPMENT-ONLY fixed Customer Support principal."
+        )
+        fastapi_app.state.retrieval_principal_resolver = (
+            create_dev_customer_support_resolver()
+        )
+        installed_dev_resolver = True
+
+    if (
+        getattr(fastapi_app.state, "rag_service", None) is None
+        and is_rag_startup_enabled()
+    ):
+        try:
+            installed_runtime = await build_rag_runtime()
+        except RAGInitializationError as exc:
+            logger.warning(
+                "RAG runtime not initialized (%s): %s", exc.code, exc.message
+            )
+        except Exception:
+            logger.warning("RAG runtime initialization failed unexpectedly.")
+        else:
+            fastapi_app.state.rag_runtime = installed_runtime
+            if getattr(fastapi_app.state, "advanced_retrieval_service", None) is None:
+                fastapi_app.state.advanced_retrieval_service = (
+                    installed_runtime.retrieval_service
+                )
+            fastapi_app.state.rag_service = installed_runtime.rag_service
+
+    try:
+        yield
+    finally:
+        if installed_runtime is not None:
+            installed_runtime.close()
+            if getattr(fastapi_app.state, "rag_runtime", None) is installed_runtime:
+                fastapi_app.state.rag_runtime = None
+            if (
+                getattr(fastapi_app.state, "rag_service", None)
+                is installed_runtime.rag_service
+            ):
+                fastapi_app.state.rag_service = None
+            if (
+                getattr(fastapi_app.state, "advanced_retrieval_service", None)
+                is installed_runtime.retrieval_service
+            ):
+                fastapi_app.state.advanced_retrieval_service = None
+        if installed_dev_resolver:
+            fastapi_app.state.retrieval_principal_resolver = None
 
 
 app = FastAPI(
     title="Enterprise GenAI Platform",
     description="Local-first enterprise AI inference API",
-    version="0.1.0"
+    version="0.1.0",
+    lifespan=lifespan,
 )
 
 router = ModelRouter()
 app.state.advanced_retrieval_service = None
 app.state.retrieval_principal_resolver = None
+app.state.rag_service = None
+app.state.rag_runtime = None
 app.include_router(retrieval_router)
+app.include_router(rag_router)
+app.include_router(agent_router)
 
 
 class GenerateRequest(BaseModel):

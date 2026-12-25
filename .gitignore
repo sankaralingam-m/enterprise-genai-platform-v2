@@ -20,3 +20,6 @@ secrets.json
 
 # Generated archives
 *.zip
+
+# Local Qdrant runtime database
+/data/indexes/qdrant/

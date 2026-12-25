@@ -1,0 +1,44 @@
+{
+  "agent_search": {
+    "document_ids": [
+      "HR-1",
+      "HR-2",
+      "HR-3"
+    ],
+    "expected_source_returned": true,
+    "restricted_source_excluded": true,
+    "status": "success"
+  },
+  "elapsed_seconds": 24.927584699937142,
+  "embedding_dimensions": 768,
+  "embedding_model": "nomic-embed-text",
+  "generation_model": "qwen2.5:3b",
+  "limitations": [
+    "Two synthetic RAG questions; semantic answers require human review.",
+    "Qdrant is local in-memory and the production index is not opened."
+  ],
+  "mode": "live_ollama_in_memory_qdrant",
+  "rag_cases": [
+    {
+      "abstained": false,
+      "abstention_reason": null,
+      "case_id": "leave",
+      "cited_document_ids": [
+        "HR-1"
+      ],
+      "expected_source_cited": true,
+      "semantic_correctness": "human_review_required"
+    },
+    {
+      "abstained": false,
+      "abstention_reason": null,
+      "case_id": "expense",
+      "cited_document_ids": [
+        "HR-2"
+      ],
+      "expected_source_cited": true,
+      "semantic_correctness": "human_review_required"
+    }
+  ],
+  "timestamp_utc": "2026-12-24T17:34:20.688881+00:00"
+}
